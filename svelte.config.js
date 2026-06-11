@@ -1,10 +1,11 @@
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 
-import adapterVercel from "@sveltejs/adapter-vercel";
 import adapterStatic from "@sveltejs/adapter-static";
 
-// https://svelte.dev/docs/kit/adapter-vercel
-let adapter = adapterVercel();
+let adapter = adapterStatic({
+  strict: false,
+  fallback: "index.html",
+});
 
 // https://svelte.dev/docs/kit/adapter-static
 if (process.env.ADAPTER === "static") {
